@@ -1,22 +1,36 @@
 # Brand assets
 
-`icon.svg` is the source logo for this integration.
+The integration ships its own icon, so Home Assistant shows it without any
+external submission.
 
-Home Assistant does not read the icon from this repository. To get the icon shown
-in the Home Assistant UI, it has to be submitted to the
-[home-assistant/brands](https://github.com/home-assistant/brands) repository, under
-`custom_integrations/tenda_ch7/`, as PNG files:
+Since Home Assistant 2026.3, a custom integration serves its own brand icon from
+a `brand/` folder next to its code. Home Assistant reads it through its local
+brands API and caches it on disk. The files live at:
 
-- `icon.png` — 256x256, transparent background, trimmed to the content.
-- `icon@2x.png` — 512x512.
-- `logo.png` / `logo@2x.png` — optional wordmark.
-
-Converting `icon.svg` to PNG (needs a rasterizer such as `rsvg-convert` or Inkscape):
-
-```bash
-rsvg-convert -w 256 -h 256 icon.svg -o icon.png
-rsvg-convert -w 512 -h 512 icon.svg -o icon@2x.png
+```
+custom_components/tenda_ch7/brand/icon.png      256x256
+custom_components/tenda_ch7/brand/icon@2x.png   512x512
 ```
 
-This submission is deliberately not done yet. Until then the integration shows Home
-Assistant's default icon, which does not affect how it works.
+Both have a transparent background. No `manifest.json` entry is needed. HA may
+cache the old image for a while after a change. The home-assistant/brands
+repository no longer accepts icons for custom integrations.
+
+## Sources
+
+- `icon.svg` is the logo as shown in the README (a rounded square with a small
+  margin).
+- `icon-app.svg` is the full-bleed version used to render the PNGs above.
+
+## Regenerating the PNGs
+
+Needs a rasterizer such as `rsvg-convert` (`apt install librsvg2-bin`):
+
+```bash
+rsvg-convert -w 256 -h 256 -b none brands/icon-app.svg -o custom_components/tenda_ch7/brand/icon.png
+rsvg-convert -w 512 -h 512 -b none brands/icon-app.svg -o custom_components/tenda_ch7/brand/icon@2x.png
+```
+
+The `-b none` keeps the background transparent. The text is set in Liberation
+Sans (metrically compatible with Arial); install `fonts-liberation` if your
+system lacks it.
