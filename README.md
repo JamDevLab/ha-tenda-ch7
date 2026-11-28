@@ -74,6 +74,14 @@ entity and choose the stream.
 Note: the camera can lock the account after several failed logins. The integration never
 retries a failed login on its own; it asks you to re-authenticate instead.
 
+## Icon
+
+The integration carries its own brand icon in `custom_components/tenda_ch7/brand/`, so
+Home Assistant shows it on the integration and device pages with no extra setup. This
+works on Home Assistant 2026.3 and later, which reads the icon straight from the
+integration. On older versions, and in the HACS or Marketplace browse list before you
+install, the icon can be missing, which does not change how the integration works.
+
 ## Reaching the camera's own web page (Firefox)
 
 This integration makes the web page unnecessary, but you can still open it.
