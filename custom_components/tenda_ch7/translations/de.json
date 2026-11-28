@@ -4,6 +4,7 @@
       "user": {
         "title": "Tenda-CH7-Kamera",
         "data": {
+          "name": "Name",
           "host": "Host",
           "username": "Benutzername",
           "password": "Passwort",
@@ -11,6 +12,7 @@
           "substream": "Stream"
         },
         "data_description": {
+          "name": "Optional. Ein Name für diese Kamera. Leer lassen für einen Standardnamen.",
           "enable_camera": "Standardmäßig aus. Lass es aus, wenn ein NVR (z. B. Synology) den Stream bereits abruft, um eine zweite Verbindung zur Kamera zu vermeiden."
         }
       },

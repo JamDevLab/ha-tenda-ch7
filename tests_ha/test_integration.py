@@ -28,6 +28,18 @@ async def test_config_flow_success(hass: HomeAssistant):
     assert result["result"].options == {"enable_camera": False, "substream": "main"}
 
 
+async def test_config_flow_custom_name(hass: HomeAssistant):
+    with patch("custom_components.tenda_ch7.config_flow._probe", return_value=DEVICE), \
+         patch("custom_components.tenda_ch7.async_setup_entry", return_value=True):
+        result = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": config_entries.SOURCE_USER})
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {**DATA, "name": "Hofeinfahrt"})
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].title == "Hofeinfahrt"  # name becomes the entry/device title
+    assert result["data"] == DATA  # the name is not stored in data
+
+
 async def test_config_flow_invalid_auth(hass: HomeAssistant):
     with patch("custom_components.tenda_ch7.config_flow._probe", side_effect=AuthError("x")):
         result = await hass.config_entries.flow.async_init(

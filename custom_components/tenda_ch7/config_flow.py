@@ -9,7 +9,7 @@ import voluptuous as vol
 
 from homeassistant.config_entries import (ConfigEntry, ConfigFlow, ConfigFlowResult,
                                           OptionsFlow)
-from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME
+from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import callback
 
 from .const import (CONF_ENABLE_CAMERA, CONF_SUBSTREAM, DEFAULT_ENABLE_CAMERA,
@@ -18,6 +18,7 @@ from .pytenda.client import AuthError, RpcError, Session
 from .pytenda.device import get_device_info
 
 USER_SCHEMA = vol.Schema({
+    vol.Optional(CONF_NAME): str,
     vol.Required(CONF_HOST): str,
     vol.Required(CONF_USERNAME, default="admin"): str,
     vol.Required(CONF_PASSWORD): str,
@@ -65,9 +66,9 @@ class TendaConfigFlow(ConfigFlow, domain=DOMAIN):
                 data = {k: user_input[k] for k in (CONF_HOST, CONF_USERNAME, CONF_PASSWORD)}
                 options = {CONF_ENABLE_CAMERA: user_input[CONF_ENABLE_CAMERA],
                            CONF_SUBSTREAM: user_input[CONF_SUBSTREAM]}
-                return self.async_create_entry(
-                    title=f"Tenda {info.model} ({user_input[CONF_HOST]})",
-                    data=data, options=options)
+                name = (user_input.get(CONF_NAME) or "").strip()
+                title = name or f"Tenda {info.model} ({user_input[CONF_HOST]})"
+                return self.async_create_entry(title=title, data=data, options=options)
         return self.async_show_form(step_id="user",
                                     data_schema=self.add_suggested_values_to_schema(
                                         USER_SCHEMA, user_input),
