@@ -1,0 +1,19 @@
+.tools/
+node_modules/
+.venv/
+analysis/
+*.Zone.Identifier
+*:Zone.Identifier
+# vendor binaries (firmware, APK) are not redistributed
+*.bin
+*.apk
+*.zip
+*.xapk
+.env
+__pycache__/
+.venv-ha/
+.claude/
+.mcp.json
+info.txt
+bridge/.env
+backups/

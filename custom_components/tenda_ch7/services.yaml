@@ -1,0 +1,15 @@
+remove_preset:
+  name: Remove PTZ preset
+  description: Delete a stored PTZ preset from the camera (ONVIF).
+  target:
+    entity:
+      integration: tenda_ch7
+      domain: select
+  fields:
+    preset:
+      name: Preset
+      description: The preset name as shown in the PTZ preset dropdown.
+      required: true
+      example: "Mitte"
+      selector:
+        text:

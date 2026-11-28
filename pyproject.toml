@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+testpaths = ["tests_ha"]
+pythonpath = ["."]
+asyncio_mode = "auto"

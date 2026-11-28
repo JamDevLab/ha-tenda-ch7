@@ -1,0 +1,237 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tenda CH7 camera",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password",
+          "enable_camera": "Add a camera entity (RTSP stream)",
+          "substream": "Stream"
+        },
+        "data_description": {
+          "enable_camera": "Off by default. Leave it off if an NVR (e.g. Synology) already pulls the stream, to avoid a second connection to the camera."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid username or password. The camera may lock the account after several failed logins.",
+      "cannot_connect": "Cannot connect to the camera."
+    },
+    "abort": {
+      "already_configured": "Camera is already configured.",
+      "reauth_successful": "Re-authentication successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "enable_camera": "Add a camera entity (RTSP stream)",
+          "substream": "Stream"
+        },
+        "data_description": {
+          "enable_camera": "Off by default. Leave it off if an NVR (e.g. Synology) already pulls the stream, to avoid a second connection to the camera."
+        }
+      }
+    }
+  },
+  "entity": {
+    "camera": {
+      "stream": {
+        "name": "Stream"
+      }
+    },
+    "button": {
+      "ptz_up": {
+        "name": "Move up"
+      },
+      "ptz_down": {
+        "name": "Move down"
+      },
+      "ptz_left": {
+        "name": "Move left"
+      },
+      "ptz_right": {
+        "name": "Move right"
+      },
+      "save_preset": {
+        "name": "Save PTZ preset"
+      }
+    },
+    "select": {
+      "ptz_preset": {
+        "name": "PTZ preset"
+      },
+      "anti_flicker": {
+        "name": "Anti-flicker",
+        "state": {
+          "0": "Outdoor",
+          "1": "50 Hz",
+          "2": "60 Hz"
+        }
+      },
+      "night_vision_mode": {
+        "name": "Night vision mode",
+        "state": {
+          "infrared": "Infrared",
+          "color": "Full color",
+          "intelligent": "Smart"
+        }
+      },
+      "sound_alarm_type": {
+        "name": "Sound alarm type",
+        "state": {
+          "0": "Alarm tone",
+          "1": "Area under surveillance, please leave",
+          "2": "You have entered the monitoring area",
+          "3": "Welcome"
+        }
+      }
+    },
+    "number": {
+      "white_light_brightness": {
+        "name": "White light brightness"
+      },
+      "infrared_brightness": {
+        "name": "Infrared brightness"
+      },
+      "motion_sensitivity": {
+        "name": "Motion sensitivity"
+      },
+      "sound_alarm_repeat": {
+        "name": "Sound alarm repeat"
+      },
+      "image_brightness": {
+        "name": "Image brightness"
+      },
+      "image_contrast": {
+        "name": "Image contrast"
+      },
+      "image_saturation": {
+        "name": "Image saturation"
+      },
+      "image_sharpness": {
+        "name": "Image sharpness"
+      },
+      "speaker_volume": {
+        "name": "Speaker volume"
+      },
+      "mic_volume": {
+        "name": "Microphone volume"
+      },
+      "img_day_brightness": {
+        "name": "Brightness (day)"
+      },
+      "img_day_contrast": {
+        "name": "Contrast (day)"
+      },
+      "img_night_brightness": {
+        "name": "Brightness (night)"
+      },
+      "img_night_contrast": {
+        "name": "Contrast (night)"
+      },
+      "stream_fps": {
+        "name": "Frame rate (main)"
+      },
+      "stream_bitrate": {
+        "name": "Bit rate (main)"
+      },
+      "auto_reboot_hour": {
+        "name": "Auto-reboot hour"
+      }
+    },
+    "switch": {
+      "motion_detection": {
+        "name": "Motion detection"
+      },
+      "human_detection": {
+        "name": "Human detection"
+      },
+      "vehicle_detection": {
+        "name": "Vehicle detection"
+      },
+      "sound_alarm": {
+        "name": "Sound alarm"
+      },
+      "light_alarm": {
+        "name": "Light alarm"
+      },
+      "sound_alarm_on_detection": {
+        "name": "Sound alarm on detection"
+      },
+      "light_alarm_on_detection": {
+        "name": "Light alarm on detection"
+      },
+      "osd_show_name": {
+        "name": "Name overlay"
+      },
+      "osd_show_time": {
+        "name": "Time overlay"
+      },
+      "ntp_enable": {
+        "name": "Time sync (NTP)"
+      },
+      "wide_dynamic_range": {
+        "name": "Wide dynamic range (WDR)"
+      },
+      "glare_inhibition": {
+        "name": "Glare inhibition"
+      },
+      "auto_reboot": {
+        "name": "Scheduled auto-reboot"
+      }
+    },
+    "sensor": {
+      "sd_status": {
+        "name": "SD card status",
+        "state": {
+          "ok": "OK",
+          "no_card": "No card",
+          "unknown": "Unknown"
+        }
+      },
+      "sd_total": {
+        "name": "SD card total"
+      },
+      "sd_free": {
+        "name": "SD card free"
+      },
+      "sd_usage": {
+        "name": "SD card usage"
+      },
+      "device_time": {
+        "name": "Device time"
+      },
+      "last_restart": {
+        "name": "Last restart"
+      }
+    },
+    "binary_sensor": {
+      "clock_drift": {
+        "name": "Clock drift"
+      }
+    }
+  },
+  "services": {
+    "remove_preset": {
+      "name": "Remove PTZ preset",
+      "description": "Delete a stored PTZ preset from the camera (ONVIF).",
+      "fields": {
+        "preset": {
+          "name": "Preset",
+          "description": "The preset name as shown in the PTZ preset dropdown."
+        }
+      }
+    }
+  }
+}
