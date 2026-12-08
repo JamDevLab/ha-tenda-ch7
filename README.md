@@ -5,7 +5,7 @@
 [![Validate](https://github.com/JamDevLab/ha-tenda-ch7/actions/workflows/validate.yaml/badge.svg)](https://github.com/JamDevLab/ha-tenda-ch7/actions/workflows/validate.yaml)
 [![Tests](https://github.com/JamDevLab/ha-tenda-ch7/actions/workflows/test.yaml/badge.svg)](https://github.com/JamDevLab/ha-tenda-ch7/actions/workflows/test.yaml)
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
-[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 A Home Assistant integration that controls Tenda CH7 pan/tilt cameras (HW V1.0,
 firmware V21.5.2.12) on the local network, with no vendor cloud, no app account and no
@@ -122,4 +122,4 @@ This project was developed with the help of AI tooling.
 
 ## License
 
-AGPL-3.0-or-later. Not affiliated with Tenda.
+Apache-2.0. Not affiliated with Tenda.
