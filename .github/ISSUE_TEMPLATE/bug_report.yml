@@ -1,0 +1,51 @@
+name: Fehler melden (Bug report)
+description: Etwas funktioniert nicht wie erwartet / Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sicherheitslücken bitte privat melden (siehe SECURITY.md). Keine echten Daten, Passwörter oder Tokens in Logs. / Please report security issues privately (see SECURITY.md). No real data, passwords or tokens in logs.
+  - type: textarea
+    id: what
+    attributes:
+      label: Was ist passiert? (What happened?)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Schritte zum Nachstellen (Steps to reproduce)
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Was hast du erwartet? (Expected behavior)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Integrationsversion (Integration version)
+      description: "Settings → Devices & services → Tenda CH7, or version in manifest.json"
+      placeholder: z. B. 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Umgebung (Environment)
+      description: "Home Assistant version and install type, camera hardware and firmware"
+      placeholder: "z. B. HA 2026.12 OS, CH7 HW V1.0 FW V21.5.2.12"
+    validations:
+      required: true
+  # Add project-specific fields here (dropdowns for modes, models, ...).
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs oder Screenshots (optional)
+      render: shell
