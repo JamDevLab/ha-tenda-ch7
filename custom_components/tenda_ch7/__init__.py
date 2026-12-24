@@ -39,18 +39,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: TendaConfigEntry) -> boo
     coordinator = TendaCoordinator(hass, entry, session, device)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
-    await hass.config_entries.async_forward_entry_setups(entry, _platforms(entry))
-    entry.async_on_unload(entry.add_update_listener(_async_update_listener))
+    coordinator.platforms = _platforms(entry)
+    await hass.config_entries.async_forward_entry_setups(entry, coordinator.platforms)
     return True
 
 
-async def _async_update_listener(hass: HomeAssistant, entry: TendaConfigEntry) -> None:
-    """Reload when options change, so the camera entity appears/disappears."""
-    await hass.config_entries.async_reload(entry.entry_id)
-
-
 async def async_unload_entry(hass: HomeAssistant, entry: TendaConfigEntry) -> bool:
-    unloaded = await hass.config_entries.async_unload_platforms(entry, _platforms(entry))
+    unloaded = await hass.config_entries.async_unload_platforms(
+        entry, entry.runtime_data.platforms)  # not the options: they may just have changed
     if unloaded:
         await entry.runtime_data.async_shutdown()
     return unloaded

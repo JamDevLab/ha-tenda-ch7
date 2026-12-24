@@ -39,6 +39,18 @@ class PtzTest(unittest.TestCase):
         with self.assertRaises(RpcError):
             nudge(FakeSession(ok=False), "Up", 0.0, 4)
 
+    def test_lost_answer_to_start_still_stops(self):
+        class LosesStart(FakeSession):
+            def call(self, method, *args, **kwargs):
+                answer = super().call(method, *args, **kwargs)
+                if method == "ptz.start":
+                    raise TimeoutError  # the camera moves, only the answer is missing
+                return answer
+        s = LosesStart()
+        with self.assertRaises(TimeoutError):
+            nudge(s, "Up", 0.0, 4)
+        self.assertEqual(s.calls[-1][0], "ptz.stop")
+
 
 if __name__ == "__main__":
     unittest.main()

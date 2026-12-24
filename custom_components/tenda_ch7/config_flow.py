@@ -8,7 +8,7 @@ from typing import Any
 import voluptuous as vol
 
 from homeassistant.config_entries import (ConfigEntry, ConfigFlow, ConfigFlowResult,
-                                          OptionsFlow)
+                                          OptionsFlow, OptionsFlowWithReload)
 from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import callback
 
@@ -90,8 +90,11 @@ class TendaConfigFlow(ConfigFlow, domain=DOMAIN):
                                     errors=errors)
 
 
-class TendaOptionsFlow(OptionsFlow):
-    """Options: enable the optional RTSP camera entity and pick the stream."""
+class TendaOptionsFlow(OptionsFlowWithReload):
+    """Options: enable the optional RTSP camera entity and pick the stream.
+
+    Saving reloads the entry, so the camera entity appears/disappears.
+    """
 
     async def async_step_init(self, user_input: dict | None = None) -> ConfigFlowResult:
         if user_input is not None:
