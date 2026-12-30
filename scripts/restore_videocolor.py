@@ -34,7 +34,11 @@ def load_env() -> dict:
 
 def main() -> None:
     env = load_env()
-    first_backup = sorted(glob.glob(str(ROOT / "backups" / "*.json")))[0]
+    # Only backups of this camera: another one has other values.
+    backups = sorted(glob.glob(str(ROOT / "backups" / f"{HOST}-settings-*.json")))
+    if not backups:
+        sys.exit(f"no backup for {HOST} in backups/")
+    first_backup = backups[0]
     good = json.load(open(first_backup, encoding="utf-8"))["tables"]["VideoColor"]
     inner = good[0]["table"]  # the {Brightness, Contrast, Night/NormalOptions, ...} dict
     print("restoring VideoColor inner table:", json.dumps(inner))

@@ -26,13 +26,13 @@ def _move(session, method: str, code: str, speed: int) -> None:
 def nudge(session, code: str, duration: float, speed: int) -> None:
     """Move in `code` direction for `duration` seconds, then stop.
 
-    Always sends the stop, even if the wait is interrupted, so the camera does
-    not keep panning.
+    Always sends the stop, even if the wait is interrupted or the answer to the
+    start got lost, so the camera does not keep panning.
     """
     if code not in CODES:
         raise ValueError(f"unknown PTZ code {code!r}")
-    _move(session, "ptz.start", code, speed)
     try:
+        _move(session, "ptz.start", code, speed)
         time.sleep(duration)
     finally:
         _move(session, "ptz.stop", code, speed)

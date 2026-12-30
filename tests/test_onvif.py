@@ -1,6 +1,9 @@
 import base64
 import hashlib
+import io
 import unittest
+import urllib.error
+from unittest import mock
 
 from pytenda.onvif import (OnvifClient, OnvifError, envelope, fault_text, find_all,
                            parse_presets, password_digest, security_header)
@@ -88,6 +91,17 @@ class PresetClientTest(unittest.TestCase):
         c = _FakePostClient("<s:Fault><s:Reason><s:Text>no</s:Text></s:Reason></s:Fault>")
         with self.assertRaises(OnvifError):
             c.goto_preset("PT", "2")
+
+    def test_http_error_without_fault_is_not_success(self):
+        for body, message in ((b"<html>Unauthorized</html>", "HTTP 401"),
+                              (b"<s:Fault><s:Text>no such preset</s:Text></s:Fault>", "no such preset")):
+            err = urllib.error.HTTPError("http://x", 401, "x", {}, io.BytesIO(body))
+            with mock.patch("urllib.request.urlopen", side_effect=err), \
+                    self.assertRaisesRegex(OnvifError, message):
+                OnvifClient("host", "admin", "pw").goto_preset("p", "1")
+
+    def test_special_characters_are_escaped(self):
+        self.assertIn(">a&amp;b&lt;c<", security_header("a&b<c", "pw"))
 
 
 if __name__ == "__main__":

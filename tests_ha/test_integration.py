@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
 from homeassistant import config_entries
+from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -176,3 +177,20 @@ async def test_save_preset_button(hass: HomeAssistant, fake_camera):
 async def test_unload(hass: HomeAssistant, fake_camera):
     entry = await _setup(hass)
     assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_options_reload_the_entry(hass: HomeAssistant, fake_camera):
+    entry = await _setup(hass)
+    before = entry.runtime_data
+    flow = await hass.config_entries.options.async_init(entry.entry_id)
+    await hass.config_entries.options.async_configure(
+        flow["flow_id"], {"enable_camera": False, "substream": "sub"})
+    await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.LOADED
+    assert entry.runtime_data is not before
+
+
+async def test_unload_after_the_camera_option_changed(hass: HomeAssistant, fake_camera):
+    entry = await _setup(hass)
+    hass.config_entries.async_update_entry(entry, options={"enable_camera": True})
+    assert await hass.config_entries.async_unload(entry.entry_id)  # camera was never set up

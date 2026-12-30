@@ -10,7 +10,9 @@ import datetime as dt
 import hashlib
 import os
 import re
+import urllib.error
 import urllib.request
+from xml.sax.saxutils import escape
 
 SOAP_ENV = "http://www.w3.org/2003/05/soap-envelope"
 MEDIA_WSDL = "http://www.onvif.org/ver10/media/wsdl"
@@ -39,7 +41,7 @@ def security_header(user: str, password: str, nonce: bytes | None = None,
     created = created or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     return (
         f'<wsse:Security xmlns:wsse="{WSSE}" xmlns:wsu="{WSU}"><wsse:UsernameToken>'
-        f"<wsse:Username>{user}</wsse:Username>"
+        f"<wsse:Username>{escape(user)}</wsse:Username>"
         f'<wsse:Password Type="{PW_DIGEST}">{password_digest(nonce, created, password)}</wsse:Password>'
         f"<wsse:Nonce>{base64.b64encode(nonce).decode()}</wsse:Nonce>"
         f"<wsu:Created>{created}</wsu:Created>"
@@ -93,7 +95,10 @@ class OnvifClient:
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 return resp.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as err:
-            return err.read().decode("utf-8", "replace")
+            answer = err.read().decode("utf-8", "replace")
+            if fault_text(answer) is None:  # e.g. a plain 401 page; it must not pass as success
+                raise OnvifError(f"HTTP {err.code}") from err
+            return answer
 
     # --- PTZ presets -----------------------------------------------------
     @property
@@ -131,7 +136,7 @@ class OnvifClient:
 
     def set_preset(self, profile_token: str, name: str | None = None) -> str | None:
         """Save the current position as a (new) preset; returns its token."""
-        name_el = f"<tptz:PresetName>{name}</tptz:PresetName>" if name else ""
+        name_el = f"<tptz:PresetName>{escape(name)}</tptz:PresetName>" if name else ""
         xml = self._ptz(f'<tptz:SetPreset xmlns:tptz="{PTZ_WSDL}">'
                         f"<tptz:ProfileToken>{profile_token}</tptz:ProfileToken>{name_el}"
                         "</tptz:SetPreset>")
